@@ -12,9 +12,9 @@ Temporizador cronometro;
 
 int ultimoEstadoSalvo = -1;
 int ultimoSegundoSalvo = -1;
-int ultimoTempoConfigFoco = -1;      // CORREÇÃO: Variável para atualizar a tela ao apertar + ou -
-int ultimoTempoConfigDescanso = -1;  // CORREÇÃO: Variável para atualizar a tela ao apertar + ou -
-int faseAnterior = -1;               // CORREÇÃO: Variável para saber se o alerta veio do Foco ou do Descanso
+int ultimoTempoConfigFoco = -1;      
+int ultimoTempoConfigDescanso = -1;  
+int faseAnterior = -1;               
 
 void desenharTelaConfigFoco()
 {
@@ -105,8 +105,8 @@ void gerenciarCicloPomodoro()
 
     if (cronometro.concluido() && (estadoAtual == _contandoFoco || estadoAtual == _contandoDescanso))
     {
-        faseAnterior = estadoAtual; // CORREÇÃO: Salva de onde viemos antes de ir para o alerta
-        cronometro.pausar();        // CORREÇÃO: Pausa o cronômetro para não contar negativo
+        faseAnterior = estadoAtual; 
+        cronometro.pausar();        
         estadoAtual = _alertaFim;
     }
 }
@@ -164,16 +164,14 @@ void acionarBotaoConfirmar()
         break;
 
     case _alertaFim:
-        // CORREÇÃO: Verifica de onde o alerta veio para decidir qual é o próximo passo
         if (faseAnterior == _contandoFoco) {
             cronometro.configurar(tempoConfigDescanso);
             cronometro.iniciar();
             estadoAtual = _contandoDescanso;
         } else {
-            // Se acabou o descanso, inicia um novo ciclo de Foco automaticamente
             cronometro.configurar(tempoConfigFoco);
             cronometro.iniciar();
-            estadoAtual = _contandoFoco;
+            estadoAtual = _configFoco;
         }
         break;
     }
